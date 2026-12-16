@@ -1,0 +1,3 @@
+# One photo per line: filename | title | optional location
+# Example: IMG_1234.jpg | A weekend away | Portland, Maine
+# Line order controls the slideshow. The title and location can each be left blank.

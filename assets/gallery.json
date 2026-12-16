@@ -1,9 +1,18 @@
 {
-  "version": 1,
-  "chapters": {
-    "meals": [],
-    "trips": [],
-    "willow": [],
-    "events": []
+  "version": 2,
+  "albums": {
+    "january": [],
+    "february": [],
+    "march": [],
+    "april": [],
+    "may": [],
+    "june": [],
+    "july": [],
+    "august": [],
+    "september": [],
+    "october": [],
+    "november": [],
+    "december": [],
+    "willow": []
   }
 }

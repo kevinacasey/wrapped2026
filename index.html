@@ -3,39 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f0e6">
-  <meta name="description" content="Our 2026, on repeat. Meals, trips, Willow, and the moments in between.">
-  <title>Our 2026 · On repeat</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Our 2026. A year in photos, one month at a time.">
+  <title>Our 2026 · A year in photos</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./content.js" defer></script>
   <script src="./music.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
-<body>
-  <div class="desktop-note" aria-hidden="true"><span>A LITTLE TIME CAPSULE</span><strong>Made for<br><i>the two of us.</i></strong><span>ONE YEAR. ALL OUR FAVORITE THINGS.</span></div>
-  <main class="story" id="story" data-theme="cream">
-    <header class="chrome">
-      <div class="story-progress" id="progress" aria-label="Story chapters"></div>
-      <div class="topline">
-        <button class="wordmark" id="chapter-trigger" aria-label="Open chapters" aria-haspopup="dialog">OUR <b>2026</b><span class="tiny-star" aria-hidden="true">✳</span></button>
-        <button id="sound-toggle" class="sound-button" aria-pressed="false" aria-label="Turn music on"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
-      </div>
-    </header>
-    <div id="stage" class="stage" aria-live="polite" aria-atomic="true"></div>
-    <footer class="controls" id="controls" hidden>
-      <button class="nav-back" id="back">Back</button>
-      <span class="slide-position" id="position" aria-live="off"></span>
-      <button class="nav-next" id="next">Next <span class="button-star" aria-hidden="true">✳</span></button>
-    </footer>
-    <div class="music-note" id="music-note" role="status" hidden></div>
+<body data-view="calendar">
+  <header class="site-header">
+    <button id="home" class="brand" aria-label="Return to calendar">our <b>2026</b><span aria-hidden="true">✳</span></button>
+    <div class="header-tools">
+      <span id="demo-label" class="demo-label" hidden>Test images</span>
+      <button id="sound-toggle" class="sound-toggle" aria-label="Turn music on" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Sound off</span></button>
+    </div>
+  </header>
+  <main id="calendar-view" class="calendar-view">
+    <div class="calendar-heading">
+      <p class="eyebrow">TWELVE MONTHS. OUR FAVORITE MOMENTS.</p>
+      <h1>Our year, <em>month by month.</em></h1>
+      <p class="intro">Pick a month, or start at the beginning.</p>
+    </div>
+    <div id="month-grid" class="month-grid" aria-label="Choose a month"></div>
+    <div class="calendar-actions">
+      <button id="start" class="primary" disabled>Start</button>
+      <button id="willow" class="willow-button" disabled><span aria-hidden="true">♡</span> A little more Willow</button>
+    </div>
+    <p class="calendar-footnote">A year worth looking back on.</p>
   </main>
-  <div class="desktop-footer" aria-hidden="true">A YEAR WORTH REPLAYING. <span>✳</span> 2026</div>
-  <dialog id="chapters-dialog" class="chapters-dialog" aria-labelledby="chapters-title">
-    <div class="dialog-top"><h2 id="chapters-title">Pick a chapter.</h2><button id="close-chapters" class="close-button" aria-label="Close chapters">Close</button></div>
-    <div id="chapter-list" class="chapter-list"></div>
-    <p>No rush. This is our year.</p>
-  </dialog>
-  <noscript><p class="noscript">Please enable JavaScript to play this story.</p></noscript>
+  <main id="player-view" class="player-view" hidden>
+    <div class="month-header">
+      <p class="eyebrow" id="player-year">2026</p>
+      <h1 id="month-name" class="month-name" tabindex="-1"></h1>
+    </div>
+    <div id="photo-stage" class="photo-stage" aria-label="Photo slideshow"></div>
+    <div class="photo-details">
+      <p id="photo-title" class="photo-title"></p>
+      <span id="slide-status" class="slide-status" role="status"></span>
+    </div>
+    <div class="time-track" aria-hidden="true"><div id="time-fill" class="time-fill"></div></div>
+    <nav class="playback" aria-label="Slideshow controls">
+      <button id="prev" class="nav-button">Prev</button>
+      <button id="pause" class="pause-button" aria-label="Pause slideshow"><span id="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-label">Pause</span></button>
+      <button id="next" class="nav-button">Next</button>
+    </nav>
+  </main>
+  <main id="end-view" class="end-view" hidden>
+    <p class="eyebrow">THAT WAS OUR 2026.</p>
+    <h1>Same us.<br><em>More memories.</em></h1>
+    <p>Here’s to all the little moments.</p>
+    <button id="replay" class="primary">Play again</button>
+    <button id="end-calendar" class="text-button">Back to calendar</button>
+  </main>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <noscript>Please enable JavaScript to play this photo story.</noscript>
 </body>
 </html>

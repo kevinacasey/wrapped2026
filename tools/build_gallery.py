@@ -1,4 +1,4 @@
-"""Build browser-ready photos from the four local photo folders and titles.txt files."""
+"""Build browser-ready photos from monthly folders and optional titles/locations."""
 import argparse
 import hashlib
 import io
@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageOps, ImageCms
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = ('meals', 'trips', 'willow', 'events')
+CATEGORIES = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'willow')
 EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif'}
 
 def read_titles(path):
@@ -17,13 +17,15 @@ def read_titles(path):
     for line_number, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
         line = line.strip()
         if not line or line.startswith('#'): continue
-        parts = re.split(r'\s*\|\s*|\t+|\s+=\s+|\s+-\s+|:\s+', line, maxsplit=1)
-        if len(parts) != 2 or not parts[0].strip() or not parts[1].strip():
-            raise ValueError(f'{path}: line {line_number}: use PHOTO_FILENAME | Title')
-        name, title = (part.strip() for part in parts)
+        parts = line.split('|', 2) if '|' in line else re.split(r'\t+|\s+=\s+|\s+-\s+|:\s+', line, maxsplit=1)
+        parts = [part.strip() for part in parts]
+        if len(parts) not in (2, 3) or not parts[0] or not any(parts[1:]):
+            raise ValueError(f'{path}: line {line_number}: use PHOTO_FILENAME | Title | Optional location')
+        name, title = parts[:2]
+        location = parts[2] if len(parts) == 3 else ''
         if '/' in name or '\\' in name: raise ValueError(f'{path}: use a photo filename without folders on line {line_number}')
         if name.casefold() in titles: raise ValueError(f'{path}: duplicate photo title on line {line_number}: {name}')
-        titles[name.casefold()] = title
+        titles[name.casefold()] = {'title': title, 'location': location}
     return titles
 
 def natural_key(path):
@@ -45,7 +47,7 @@ def prepare_photo(source, target):
 
 def build(root=ROOT):
     root = Path(root).resolve()
-    gallery = {'version': 1, 'chapters': {}}
+    gallery = {'version': 2, 'albums': {}}
     warnings, outputs = [], []
     has_heif = any(p.suffix.lower() in {'.heic', '.heif'} for category in CATEGORIES for p in (root/'photos'/category).glob('*'))
     if has_heif:
@@ -71,10 +73,10 @@ def build(root=ROOT):
             if not target.exists(): width, height = prepare_photo(photo, target)
             else:
                 with Image.open(target) as image: width, height = image.size
-            title = titles.get(photo.name.casefold(), '')
-            if not title: warnings.append(f'{category}/{photo.name}: no title yet; the photo will display without a caption.')
-            items.append({'src': target.relative_to(root).as_posix(), 'title': title, 'width': width, 'height': height})
-        gallery['chapters'][category] = items
+            caption = titles.get(photo.name.casefold(), {'title': '', 'location': ''})
+            if not caption['title'] and not caption['location']: warnings.append(f'{category}/{photo.name}: no title or location yet; the photo will display without labels.')
+            items.append({'src': target.relative_to(root).as_posix(), **caption, 'width': width, 'height': height})
+        gallery['albums'][category] = items
         outputs.append((output, {Path(item['src']).name for item in items}))
         for name in titles:
             if name not in names: warnings.append(f'{category}/titles.txt: no matching photo for {name}')
@@ -96,6 +98,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
     gallery, warnings = build()
-    for category, photos in gallery['chapters'].items(): print(f'{category}: {len(photos)} photos')
+    for category, photos in gallery['albums'].items(): print(f'{category}: {len(photos)} photos')
     for warning in warnings: print('Note:', warning)
     print('Updated assets/gallery.json. Original photos were left untouched.')
