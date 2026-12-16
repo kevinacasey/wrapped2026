@@ -43,7 +43,8 @@ body[data-view=player] .site-header{flex:none}
 .month-name{font-family:var(--month-font);font-style:var(--month-style);font-weight:var(--month-weight);color:var(--month-color);font-size:clamp(42px,6vw,68px);line-height:1.15;letter-spacing:-.04em;margin:0;outline:none}
 .photo-stage{position:relative;flex:1;min-height:100px;overflow:hidden;isolation:isolate;border-radius:3px;touch-action:pan-y}
 .photo-layer{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .3s ease;animation:photo-in .4s ease both}
-.photo-layer.is-leaving{animation:none;opacity:0}
+.photo-layer.is-settled{animation:none;opacity:1}
+.photo-layer.is-leaving{animation:photo-out .3s ease both}
 .photo-mat{position:relative;overflow:hidden;max-width:100%;max-height:100%}
 .slide-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .location-tag{position:absolute;left:24px;bottom:22px;max-width:calc(100% - 48px);border:1px solid #ffffff90;border-radius:5px;background:#fffffff2;box-shadow:0 4px 25px #00000012;display:flex;align-items:center;gap:8px;padding:11px 15px;color:#252927;font-size:16px;line-height:1.4;animation:location-in .5s cubic-bezier(.2,.7,.2,1) .35s both}
@@ -69,6 +70,7 @@ body[data-view=player] .site-header{flex:none}
 .text-button{border:0;background:none;text-decoration:underline;text-underline-offset:5px;padding:18px;font-size:14px}
 .notice{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:min(calc(100% - 40px),420px);border:1px solid var(--line);background:#fff;padding:14px 18px;border-radius:6px;box-shadow:0 6px 30px #0002;font-size:14px;z-index:10}
 @keyframes photo-in{from{opacity:0}to{opacity:1}}
+@keyframes photo-out{from{opacity:1}to{opacity:0}}
 @keyframes location-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes photo-time{to{transform:scaleX(1)}}
 @media(max-width:600px){

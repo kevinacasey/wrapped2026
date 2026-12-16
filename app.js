@@ -120,6 +120,7 @@
     const loaded = photo ? await imageReady(photo) : true
     if (operation !== requestId || view !== 'player') return
     const layer = el('div', 'photo-layer')
+    layer.addEventListener('animationend', event => { if (event.target === layer && event.animationName === 'photo-in') layer.classList.add('is-settled') })
     if (!photo) {
       const empty = el('div', 'empty-month'); empty.append(el('strong', '', album.label), el('span', '', album.id === 'willow' ? 'No photos here yet.' : 'No photos for this month yet.')); layer.append(empty)
     } else if (!loaded) {

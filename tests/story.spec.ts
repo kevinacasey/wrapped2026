@@ -73,6 +73,18 @@ test('manual Next cancels a pending automatic fade without skipping a photo', as
   await expect(page.locator('#month-name')).toHaveText('January')
 })
 
+test('photos fade out gradually before the next photo appears', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.locator('.photo-layer.is-leaving').waitFor()
+  await expect.poll(() => page.locator('.photo-layer').evaluate(node => {
+    const opacity = Number(getComputedStyle(node).opacity)
+    return opacity > 0 && opacity < 1
+  }), { intervals: [15, 25, 40], timeout: 250 }).toBe(true)
+  await expect(page.locator('#photo-title')).toHaveText('January second')
+})
+
 test('December and the separate Willow album end cleanly', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Start from December' }).click()
