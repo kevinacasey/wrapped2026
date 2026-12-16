@@ -29,4 +29,3 @@ for variant in range(2):
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="#f3e9e6"/><rect x="235" y="110" width="730" height="480" rx="5" fill="#ceddd9"/><path d="M600 110v480M235 350h730" stroke="#fff8ef" stroke-width="20"/><circle cx="825" cy="235" r="65" fill="#faf1d6"/><path d="M235 510q180-160 365-50t365 0v130H235Z" fill="#92ada2"/><path d="M0 700q600-130 1200 0v200H0Z" fill="#d8c1bd"/>{pose}<rect x="30" y="28" width="180" height="40" rx="4" fill="#ffffffd9"/><text x="120" y="55" font-family="Arial,sans-serif" font-size="19" fill="#41504a" text-anchor="middle" letter-spacing="2">TEST IMAGE</text></svg>'
     (OUT/f'willow-{variant}.svg').write_text(svg, encoding='utf-8')
 print('Created 10 labeled test illustrations.')
-
