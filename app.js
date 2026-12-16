@@ -197,7 +197,7 @@
   })
   $('player-year').textContent = config.year
   new ResizeObserver(fitPhoto).observe($('photo-stage'))
-  fetch('./assets/gallery.json').then(response => { if (!response.ok) throw new Error('Gallery unavailable'); return response.json() })
+  fetch('./assets/gallery.json', { cache: 'no-cache' }).then(response => { if (!response.ok) throw new Error('Gallery unavailable'); return response.json() })
     .then(data => { gallery = data.albums || {}; demo = !albums.some(album => gallery[album.id]?.length); if (demo) gallery = demoGallery() })
     .catch(() => { demo = true; gallery = demoGallery(); notify('The photo list could not load. Showing test images for now.') })
     .finally(renderCalendar)
