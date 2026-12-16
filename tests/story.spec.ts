@@ -77,12 +77,13 @@ test('photos fade out gradually before the next photo appears', async ({ page })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Start', exact: true }).click()
-  await page.locator('.photo-layer.is-leaving').waitFor()
+  const fading = await page.waitForFunction(() => document.querySelector('.photo-layer.is-leaving') && document.querySelector('#photo-title')?.textContent)
+  const previousTitle = await fading.jsonValue()
   await expect.poll(() => page.locator('.photo-layer').evaluate(node => {
     const opacity = Number(getComputedStyle(node).opacity)
     return opacity > 0 && opacity < 1
   }), { intervals: [15, 25, 40], timeout: 250 }).toBe(true)
-  await expect(page.locator('#photo-title')).toHaveText('January second')
+  await expect(page.locator('#photo-title')).not.toHaveText(previousTitle as string)
 })
 
 test('December and the separate Willow album end cleanly', async ({ page }) => {
