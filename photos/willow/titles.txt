@@ -1,0 +1,3 @@
+# Put the matching photo filename, a |, and the title on each line.
+# Example: IMG_1234.jpg | Our favorite dinner
+# Photos appear in the order listed here; unlisted photos appear afterward.

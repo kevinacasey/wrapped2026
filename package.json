@@ -1,0 +1,13 @@
+{
+  "name": "wrapped2026",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "photos": "python tools/build_gallery.py",
+    "preview": "python -m http.server 5196 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1"
+  }
+}

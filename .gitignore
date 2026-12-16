@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+playwright-report/
+test-results/
+.preview/
+__pycache__/
+photos/**/*
+!photos/**/
+!photos/**/titles.txt

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="Our 2026, on repeat. Meals, trips, Willow, and the moments in between.">
+  <title>Our 2026 · On repeat</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./content.js" defer></script>
+  <script src="./music.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="desktop-note" aria-hidden="true"><span>A LITTLE TIME CAPSULE</span><strong>Made for<br><i>the two of us.</i></strong><span>ONE YEAR. ALL OUR FAVORITE THINGS.</span></div>
+  <main class="story" id="story" data-theme="cream">
+    <header class="chrome">
+      <div class="story-progress" id="progress" aria-label="Story chapters"></div>
+      <div class="topline">
+        <button class="wordmark" id="chapter-trigger" aria-label="Open chapters" aria-haspopup="dialog">OUR <b>2026</b><span class="tiny-star" aria-hidden="true">✳</span></button>
+        <button id="sound-toggle" class="sound-button" aria-pressed="false" aria-label="Turn music on"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+      </div>
+    </header>
+    <div id="stage" class="stage" aria-live="polite" aria-atomic="true"></div>
+    <footer class="controls" id="controls" hidden>
+      <button class="nav-back" id="back">Back</button>
+      <span class="slide-position" id="position" aria-live="off"></span>
+      <button class="nav-next" id="next">Next <span class="button-star" aria-hidden="true">✳</span></button>
+    </footer>
+    <div class="music-note" id="music-note" role="status" hidden></div>
+  </main>
+  <div class="desktop-footer" aria-hidden="true">A YEAR WORTH REPLAYING. <span>✳</span> 2026</div>
+  <dialog id="chapters-dialog" class="chapters-dialog" aria-labelledby="chapters-title">
+    <div class="dialog-top"><h2 id="chapters-title">Pick a chapter.</h2><button id="close-chapters" class="close-button" aria-label="Close chapters">Close</button></div>
+    <div id="chapter-list" class="chapter-list"></div>
+    <p>No rush. This is our year.</p>
+  </dialog>
+  <noscript><p class="noscript">Please enable JavaScript to play this story.</p></noscript>
+</body>
+</html>
