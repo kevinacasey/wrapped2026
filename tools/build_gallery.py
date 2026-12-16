@@ -1,5 +1,6 @@
-"""Build browser-ready photos from monthly folders and optional titles/locations."""
+"""Build monthly photo slideshows with captions from captions.csv."""
 import argparse
+import csv
 import hashlib
 import io
 import json
@@ -11,22 +12,25 @@ ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'willow')
 EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif'}
 
-def read_titles(path):
-    titles = {}
-    if not path.exists(): return titles
-    for line_number, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
-        line = line.strip()
-        if not line or line.startswith('#'): continue
-        parts = line.split('|', 2) if '|' in line else re.split(r'\t+|\s+=\s+|\s+-\s+|:\s+', line, maxsplit=1)
-        parts = [part.strip() for part in parts]
-        if len(parts) not in (2, 3) or not parts[0] or not any(parts[1:]):
-            raise ValueError(f'{path}: line {line_number}: use PHOTO_FILENAME | Title | Optional location')
-        name, title = parts[:2]
-        location = parts[2] if len(parts) == 3 else ''
-        if '/' in name or '\\' in name: raise ValueError(f'{path}: use a photo filename without folders on line {line_number}')
-        if name.casefold() in titles: raise ValueError(f'{path}: duplicate photo title on line {line_number}: {name}')
-        titles[name.casefold()] = {'title': title, 'location': location}
-    return titles
+def read_captions(path):
+    captions = {}
+    if not path.exists(): return captions
+    with path.open(encoding='utf-8-sig', newline='') as source:
+        reader = csv.DictReader(source, strict=True)
+        headers = [name.strip().casefold() for name in (reader.fieldnames or [])]
+        if not {'filename', 'caption'}.issubset(headers) or len(headers) != len(set(headers)):
+            raise ValueError(f'{path}: include filename and caption columns; location is optional.')
+        reader.fieldnames = headers
+        for row in reader:
+            if None in row: raise ValueError(f'{path}: line {reader.line_num}: quote captions that contain commas.')
+            if not any(str(value or '').strip() for value in row.values()): continue
+            name = (row.get('filename') or '').strip().replace('\\', '/').casefold()
+            parts = name.split('/')
+            if not name or len(parts) > 2 or any(part in ('', '.', '..') for part in parts) or (len(parts) == 2 and parts[0] not in CATEGORIES):
+                raise ValueError(f'{path}: line {reader.line_num}: use a filename such as jan1 or january/jan1.jpg.')
+            if name in captions: raise ValueError(f'{path}: duplicate filename on line {reader.line_num}: {name}')
+            captions[name] = {'title': (row.get('caption') or '').strip(), 'location': (row.get('location') or '').strip()}
+    return captions
 
 def natural_key(path):
     return [int(part) if part.isdigit() else part.casefold() for part in re.split(r'(\d+)', path.name)]
@@ -49,6 +53,22 @@ def build(root=ROOT):
     root = Path(root).resolve()
     gallery = {'version': 2, 'albums': {}}
     warnings, outputs = [], []
+    captions = read_captions(root/'captions.csv')
+    photo_lists, lookup, matched = {}, {}, {}
+    for category in CATEGORIES:
+        photos = sorted((p for p in (root/'photos'/category).glob('*') if p.is_file() and p.suffix.lower() in EXTENSIONS), key=natural_key)
+        photo_lists[category] = photos
+        for photo in photos:
+            photo_key = (category, photo.name.casefold())
+            for alias in {photo.name.casefold(), photo.stem.casefold(), f'{category}/{photo.name.casefold()}', f'{category}/{photo.stem.casefold()}'}:
+                lookup.setdefault(alias, []).append(photo_key)
+    for name, caption in captions.items():
+        candidates = lookup.get(name, [])
+        if not candidates: warnings.append(f'captions.csv: no matching photo for {name}'); continue
+        if len(candidates) > 1: raise ValueError(f'captions.csv: {name} matches multiple photos; include its month folder or file extension.')
+        key = candidates[0]
+        if key in matched: raise ValueError(f'captions.csv: multiple rows match {key[0]}/{key[1]}.')
+        matched[key] = caption
     has_heif = any(p.suffix.lower() in {'.heic', '.heif'} for category in CATEGORIES for p in (root/'photos'/category).glob('*'))
     if has_heif:
         try:
@@ -59,27 +79,20 @@ def build(root=ROOT):
     for category in CATEGORIES:
         folder = root/'photos'/category
         folder.mkdir(parents=True, exist_ok=True)
-        titles = read_titles(folder/'titles.txt')
-        photos = sorted((p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONS), key=natural_key)
-        names = {p.name.casefold(): p for p in photos}
-        ordered = [names[name] for name in titles if name in names]
-        ordered += [p for p in photos if p not in ordered]
         output = root/'assets/photos'/category
         output.mkdir(parents=True, exist_ok=True)
         items = []
-        for photo in ordered:
+        for photo in photo_lists[category]:
             digest = hashlib.sha256(b'wrapped-web-v1\0' + photo.read_bytes()).hexdigest()[:20]
             target = output/(digest+'.webp')
             if not target.exists(): width, height = prepare_photo(photo, target)
             else:
                 with Image.open(target) as image: width, height = image.size
-            caption = titles.get(photo.name.casefold(), {'title': '', 'location': ''})
+            caption = matched.get((category, photo.name.casefold()), {'title': '', 'location': ''})
             if not caption['title'] and not caption['location']: warnings.append(f'{category}/{photo.name}: no title or location yet; the photo will display without labels.')
             items.append({'src': target.relative_to(root).as_posix(), **caption, 'width': width, 'height': height})
         gallery['albums'][category] = items
         outputs.append((output, {Path(item['src']).name for item in items}))
-        for name in titles:
-            if name not in names: warnings.append(f'{category}/titles.txt: no matching photo for {name}')
     target = root/'assets/gallery.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix('.tmp')

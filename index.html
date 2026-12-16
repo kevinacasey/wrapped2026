@@ -4,39 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Our 2026. A year in photos, one month at a time.">
-  <title>Our 2026 · A year in photos</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=monthly-2026-2">
-  <script src="./content.js?v=monthly-2026-2" defer></script>
+  <meta name="description" content="2026 Wrapped!!!">
+  <title>2026 Wrapped!!!</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg?v=plain">
+  <link rel="stylesheet" href="./styles.css?v=plain-csv-1">
+  <script src="./content.js?v=plain-csv-1" defer></script>
   <script src="./music.js" defer></script>
-  <script src="./app.js?v=monthly-2026-2" defer></script>
+  <script src="./app.js?v=plain-csv-1" defer></script>
 </head>
 <body data-view="calendar">
   <header class="site-header">
-    <button id="home" class="brand" aria-label="Return to calendar">our <b>2026</b><span aria-hidden="true">✳</span></button>
-    <div class="header-tools">
-      <span id="demo-label" class="demo-label" hidden>Test images</span>
-      <button id="sound-toggle" class="sound-toggle" aria-label="Turn music on" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Sound off</span></button>
-    </div>
+    <button id="home" class="header-button">Home</button>
+    <button id="sound-toggle" class="header-button" aria-label="Turn music on" aria-pressed="false"><span id="sound-label">Sound off</span></button>
   </header>
   <main id="calendar-view" class="calendar-view">
-    <div class="calendar-heading">
-      <p class="eyebrow">TWELVE MONTHS. OUR FAVORITE MOMENTS.</p>
-      <h1>Our year, <em>month by month.</em></h1>
-      <p class="intro">Pick a month, or start at the beginning.</p>
-    </div>
+    <h1>2026 Wrapped!!!</h1>
     <div id="month-grid" class="month-grid" aria-label="Choose a month"></div>
     <div class="calendar-actions">
       <button id="start" class="primary" disabled>Start</button>
-      <button id="willow" class="willow-button" disabled><span aria-hidden="true">♡</span> A little more Willow</button>
+      <button id="willow" class="willow-button" disabled>Willow</button>
     </div>
-    <p class="calendar-footnote">A year worth looking back on.</p>
   </main>
   <main id="player-view" class="player-view" hidden>
     <div class="month-header">
-      <p class="eyebrow" id="player-year">2026</p>
-      <h1 id="month-name" class="month-name" tabindex="-1"></h1>
+      <h2 id="month-name" class="month-name" tabindex="-1"></h2>
     </div>
     <div id="photo-stage" class="photo-stage" aria-label="Photo slideshow"></div>
     <div class="photo-details">
@@ -46,18 +37,11 @@
     <div class="time-track" aria-hidden="true"><div id="time-fill" class="time-fill"></div></div>
     <nav class="playback" aria-label="Slideshow controls">
       <button id="prev" class="nav-button">Prev</button>
-      <button id="pause" class="pause-button" aria-label="Pause slideshow"><span id="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-label">Pause</span></button>
+      <button id="pause" class="nav-button" aria-label="Pause slideshow"><span id="pause-label">Pause</span></button>
       <button id="next" class="nav-button">Next</button>
     </nav>
   </main>
-  <main id="end-view" class="end-view" hidden>
-    <p class="eyebrow">THAT WAS OUR 2026.</p>
-    <h1>Same us.<br><em>More memories.</em></h1>
-    <p>Here’s to all the little moments.</p>
-    <button id="replay" class="primary">Play again</button>
-    <button id="end-calendar" class="text-button">Back to calendar</button>
-  </main>
   <div id="notice" class="notice" role="status" hidden></div>
-  <noscript>Please enable JavaScript to play this photo story.</noscript>
+  <noscript>Enable JavaScript to view the slideshow.</noscript>
 </body>
 </html>

@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id)
   const music = new window.WrappedMusic(config.music)
   const duration = Math.max(2000, config.slideDuration || 2600), fade = 300
-  const views = { calendar: $('calendar-view'), player: $('player-view'), end: $('end-view') }
+  const views = { calendar: $('calendar-view'), player: $('player-view') }
   let gallery = {}, demo = false, view = 'calendar', albumIndex = 0, photoIndex = 0
   let playing = true, desiredSound = false, soundOperation = 0, requestId = 0, transitionId = 0
   let timer = null, deadline = 0, remaining = duration, transitioning = false, ready = false, touch = null, started = false
@@ -12,9 +12,6 @@
   const items = index => gallery[albums[index].id] || []
   function theme(node, album) {
     node.style.setProperty('--month-color', album.color)
-    node.style.setProperty('--month-font', album.font)
-    node.style.setProperty('--month-style', album.style)
-    node.style.setProperty('--month-weight', album.weight)
   }
   function notify(message) {
     $('notice').textContent = message; $('notice').hidden = false
@@ -61,7 +58,7 @@
     if (view !== 'player') return
     const next = target(delta)
     if (next === false) return
-    if (next === null) { setView('end'); return }
+    if (next === null) { setView('calendar'); return }
     showPhoto(...next)
   }
   function schedule() {
@@ -81,7 +78,6 @@
     views.player.dataset.paused = String(paused)
     $('pause').setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow')
     $('pause-label').textContent = playing ? 'Pause' : 'Play'
-    $('pause-icon').textContent = playing ? 'Ⅱ' : '▶'
   }
   function suspendTiming() {
     if (timer && !transitioning) remaining = Math.max(0, deadline - performance.now())
@@ -122,7 +118,7 @@
     const layer = el('div', 'photo-layer')
     layer.addEventListener('animationend', event => { if (event.target === layer && event.animationName === 'photo-in') layer.classList.add('is-settled') })
     if (!photo) {
-      const empty = el('div', 'empty-month'); empty.append(el('strong', '', album.label), el('span', '', album.id === 'willow' ? 'No photos here yet.' : 'No photos for this month yet.')); layer.append(empty)
+      layer.append(el('p', 'empty-month', 'No photos yet.'))
     } else if (!loaded) {
       layer.append(el('p', 'empty-month', 'This photo could not load. The slideshow will keep going.'))
     } else {
@@ -130,7 +126,6 @@
       mat.append(image); layer.append(mat); image.addEventListener('load', fitPhoto, { once: true })
       if (photo.location) {
         const location = el('div', 'location-tag')
-        location.innerHTML = '<svg viewBox="0 0 20 24" fill="none" aria-hidden="true"><path d="M17 9c0 5-7 12-7 12S3 14 3 9a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>'
         location.append(el('span', '', photo.location)); mat.append(location)
       }
     }
@@ -151,30 +146,23 @@
     $('month-grid').replaceChildren(...config.months.map((month, index) => {
       const button = el('button', 'month-tile'); button.setAttribute('aria-label', `Start from ${month.label}`); theme(button, month)
       const name = el('span', 'month-label'); name.append(el('span', 'full-label', month.label), el('span', 'short-label', month.short))
-      const frame = el('span', 'tile-photo'), photo = items(index)[0]
-      if (photo) { const image = el('img'); image.src = photo.src; image.alt = ''; image.loading = 'lazy'; frame.append(image) }
-      else frame.append(el('span', 'empty-tile'))
-      if (!demo && items(index).length) frame.append(el('span', 'tile-count', `${items(index).length} photos`))
-      button.append(name, frame); button.addEventListener('click', () => openAlbum(index)); return button
+      button.append(name); button.addEventListener('click', () => openAlbum(index)); return button
     }))
-    $('demo-label').hidden = !demo; $('start').disabled = false; $('willow').disabled = false
+    $('start').disabled = false; $('willow').disabled = false
   }
   function demoGallery() {
     const seasons = ['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter']
-    const labels = { winter: ['A snowy morning','A winter walk','The long way home'], spring: ['A little fresh air','An afternoon outside','The scenic route'], summer: ['By the water','A slow summer day','One more sunset'], autumn: ['A colorful afternoon','A weekend walk','The golden hour'] }
     const result = {}
     config.months.forEach((month, index) => {
       const season = seasons[index]
-      result[month.id] = [0,1,2].map((_, i) => ({ src: `assets/demo/${season}-${i % 2}.svg`, title: labels[season][i], location: ['Sample location · The lake','Sample location · The trail','Sample location · The overlook'][i] }))
+      result[month.id] = [0,1,2].map((_, i) => ({ src: `assets/demo/${season}-${i % 2}.svg`, title: `${month.short.toLowerCase()}${i + 1}`, location: '' }))
     })
-    result.willow = [0,1,0].map((n, i) => ({ src: `assets/demo/willow-${n}.svg`, title: ['Chief window watcher','A very important nap','Home is where the cat is'][i], location: 'Sample location · Home' }))
+    result.willow = [0,1,0].map((n, i) => ({ src: `assets/demo/willow-${n}.svg`, title: `willow${i + 1}`, location: '' }))
     return result
   }
   $('start').addEventListener('click', () => openAlbum(0))
   $('willow').addEventListener('click', () => openAlbum(config.months.length))
   $('home').addEventListener('click', () => setView('calendar'))
-  $('end-calendar').addEventListener('click', () => setView('calendar'))
-  $('replay').addEventListener('click', () => openAlbum(0))
   $('prev').addEventListener('click', () => navigate(-1)); $('next').addEventListener('click', () => navigate(1))
   $('pause').addEventListener('click', togglePlayback)
   $('sound-toggle').addEventListener('click', () => setSound(!desiredSound))
@@ -196,7 +184,6 @@
     if (document.hidden) { suspendTiming(); updatePlayback(); await music.pause(); updateSound() }
     else { updatePlayback(); schedule(); if (desiredSound) { try { await music.play() } catch { desiredSound = false }; updateSound() } }
   })
-  $('player-year').textContent = config.year
   new ResizeObserver(fitPhoto).observe($('photo-stage'))
   fetch('./assets/gallery.json', { cache: 'no-cache' }).then(response => { if (!response.ok) throw new Error('Gallery unavailable'); return response.json() })
     .then(data => { gallery = data.albums || {}; demo = !albums.some(album => gallery[album.id]?.length); if (demo) gallery = demoGallery() })

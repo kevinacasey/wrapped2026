@@ -5,7 +5,6 @@ const fixture = { version: 2, albums: { january: [photo('January first'), photo(
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/assets/gallery.json', route => route.fulfill({ json: fixture }))
-  await page.route('https://fonts.googleapis.com/**', route => route.abort())
   page.on('pageerror', error => { throw error })
 })
 
@@ -14,6 +13,9 @@ for (const [width, height] of [[320, 568], [390, 844], [1440, 1000]]) {
     await page.setViewportSize({ width, height })
     await page.goto('/')
     await expect(page.locator('.month-tile')).toHaveCount(12)
+    await expect(page.getByRole('heading')).toHaveText('2026 Wrapped!!!')
+    await expect(page.locator('.month-tile img')).toHaveCount(0)
+    await expect(page.locator('svg')).toHaveCount(0)
     const boxes = await page.locator('.month-tile').evaluateAll(nodes => nodes.map(node => { const r = node.getBoundingClientRect(); return { x: r.x, y: r.y } }))
     expect(new Set(boxes.map(b => b.x)).size).toBe(4)
     expect(new Set(boxes.map(b => b.y)).size).toBe(3)
@@ -58,7 +60,7 @@ test('autoplay crosses month boundaries, Prev goes back, and Pause holds the pho
   await page.getByRole('button', { name: 'Play slideshow' }).click()
   await page.clock.runFor(3000)
   await expect(page.locator('#month-name')).toHaveText('March')
-  await expect(page.getByText('No photos for this month yet.')).toBeVisible()
+  await expect(page.getByText('No photos yet.')).toBeVisible()
 })
 
 test('manual Next cancels a pending automatic fade without skipping a photo', async ({ page }) => {
@@ -91,14 +93,13 @@ test('December and the separate Willow album end cleanly', async ({ page }) => {
   await page.getByRole('button', { name: 'Start from December' }).click()
   await expect(page.locator('.slide-image')).toBeVisible()
   await page.locator('#next').click()
-  await expect(page.getByRole('heading', { name: /Same us/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Back to calendar' }).click()
-  await page.getByRole('button', { name: 'A little more Willow' }).click()
+  await expect(page.getByRole('heading', { name: '2026 Wrapped!!!', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Willow', exact: true }).click()
   await expect(page.locator('#month-name')).toHaveText('Willow')
   await expect(page.locator('.location-tag')).toHaveText('Home')
   await expect(page.locator('#prev')).toBeDisabled()
   await page.locator('#next').click()
-  await expect(page.getByRole('heading', { name: /Same us/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2026 Wrapped!!!', exact: true })).toBeVisible()
 })
 
 test('music starts on a gesture, continues across photos, and can be muted', async ({ page }) => {
@@ -131,16 +132,19 @@ test('titles and location overlays are displayed as text', async ({ page }) => {
 test('empty galleries show labeled test images, and real photos replace demo mode', async ({ page }) => {
   await page.route('**/assets/gallery.json', route => route.fulfill({ json: { albums: {} } }))
   await page.goto('/')
-  await expect(page.getByText('Test images', { exact: true })).toBeVisible()
+  await expect(page.locator('.month-tile img')).toHaveCount(0)
   await page.getByRole('button', { name: 'Start from April' }).click()
   await expect(page.locator('.slide-image')).toBeVisible()
   await expect.poll(() => page.locator('.slide-image').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
-  await expect(page.locator('.location-tag')).toContainText('Sample location')
+  await expect(page.locator('.slide-image')).toHaveAttribute('src', /assets\/demo\//)
+  await expect(page.locator('#photo-title')).toHaveText('apr1')
+  await expect(page.locator('.location-tag')).toHaveCount(0)
   await page.screenshot({ path: test.info().outputPath('demo-april.png') })
   await page.unroute('**/assets/gallery.json')
   await page.route('**/assets/gallery.json', route => route.fulfill({ json: fixture }))
   await page.goto('/')
-  await expect(page.getByText('Test images', { exact: true })).toBeHidden()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(page.locator('.slide-image')).toHaveAttribute('src', /^data:/)
 })
 
 test('failed gallery fetch still provides the test slideshow', async ({ page }) => {

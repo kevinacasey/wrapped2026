@@ -1,48 +1,49 @@
-# Our 2026, month by month
+# 2026 Wrapped!!!
 
-Public website: https://kevinacasey.github.io/wrapped2026/
+Website: https://kevinacasey.github.io/wrapped2026/
 
-The calendar has four columns and three rows. Start plays January through December; selecting a month starts there. Willow is a separate bonus album. Photos fade in/out about every 2.9 seconds, with optional animated location labels. Prev/Next move immediately; Pause stops the photos while music continues. The music begins from a Start/month click.
+Start plays January through December. A month button starts at that month; Willow plays separately. Photos fade about every 2.9 seconds. Prev/Next change photos immediately, Pause stops the slideshow, and Home returns to the calendar. Music starts from the first Start/month click.
 
-## Add photos
+## Photos and captions
 
-The local source folders are `photos/january/` through `photos/december/`, plus `photos/willow/`.
+Put photos in `photos/january/` through `photos/december/`, or `photos/willow/`. Name them `jan1.jpg`, `jan2.jpg`, `feb1.jpg`, etc. Photos play in numeric filename order: jan1, jan2, jan10.
 
-Each folder has a `titles.txt` file:
+Edit the single `captions.csv` file in the project root:
 
-```text
-IMG_1234.jpg | A weekend away | Portland, Maine
-IMG_5678.HEIC | Our favorite dinner | Boston, Massachusetts
-IMG_9012.jpg | Just a title
-IMG_3456.jpg | | A location without a title
+```csv
+filename,caption,location
+jan1,Your first caption,
+jan2,"A caption, including a comma","Boston, MA"
+feb1.jpg,Another caption,
+willow1,Willow,
 ```
 
-Locations are the optional third field; no GPS lookup is performed. They slide onto the photo after it fades in. Titles and locations are displayed exactly as entered. File order determines slideshow order; unlisted photos appear afterward in filename order, without labels. Filenames match regardless of capitalization. Blank lines and comments beginning with # are ignored.
+The required columns are `filename` and `caption`. `location` is optional; when supplied, it animates onto the photo as plain text. Captions appear below photos.
 
-Then run from this project folder:
+- Filenames work with or without an extension, regardless of capitalization.
+- Quote text containing commas; spreadsheet software does this when exporting CSV.
+- CSV row order does not change photo order.
+- For duplicate filenames in different months, use `january/image1.jpg`.
+- Missing captions leave the photo unlabeled.
+
+Build the website copies:
 
 ```powershell
 python -m pip install -r requirements-tools.txt
 python tools/build_gallery.py
 ```
 
-For iPhone HEIC files, also install `pillow-heif`. The builder fixes orientation, resizes copies for the web, and strips embedded metadata. Originals are ignored by Git; the generated photos, captions, and locations are public.
+For HEIC files, also install `pillow-heif`. The builder fixes orientation, resizes copies, and strips embedded metadata. Originals remain local; generated copies, captions, and any locations are public.
 
-Commit and push the generated `assets/photos/`, `assets/gallery.json`, and title changes to `main`. GitHub Pages updates automatically.
+Commit and push `captions.csv`, `assets/gallery.json`, and `assets/photos/` to update GitHub Pages.
 
-## Test images
-
-With no real photos built, the site uses clearly labeled test illustrations and sample locations. Once any real photo is built, all sample images are disabled; empty months show a short placeholder before continuing. Willow plays separately and does not interrupt January–December.
-
-## Customize or preview
-
-Edit `content.js` for month fonts/colors, photo timing, and an optional replacement music file. The built-in original instrumental requires no music account.
+## Preview
 
 ```powershell
 python -m http.server 5196 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:5196.
+Open http://127.0.0.1:5196. Until any real photos are built, labeled test illustrations are used. Adding real photos disables all test images. Edit `content.js` for colors, timing, or a replacement music file.
 
 ## Checks
 

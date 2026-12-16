@@ -11,4 +11,4 @@ test-results/
 __pycache__/
 photos/**/*
 !photos/**/
-!photos/**/titles.txt
+!photos/**/.gitkeep
