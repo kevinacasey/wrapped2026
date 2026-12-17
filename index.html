@@ -7,10 +7,10 @@
   <meta name="description" content="2026 Wrapped!!!">
   <title>2026 Wrapped!!!</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg?v=plain">
-  <link rel="stylesheet" href="./styles.css?v=plain-csv-1">
-  <script src="./content.js?v=plain-csv-1" defer></script>
-  <script src="./music.js" defer></script>
-  <script src="./app.js?v=plain-csv-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=stats-music-1">
+  <script src="./content.js?v=stats-music-1" defer></script>
+  <script src="./music.js?v=stats-music-1" defer></script>
+  <script src="./app.js?v=stats-music-1" defer></script>
 </head>
 <body data-view="calendar">
   <header class="site-header">
@@ -23,6 +23,7 @@
     <div class="calendar-actions">
       <button id="start" class="primary" disabled>Start</button>
       <button id="willow" class="willow-button" disabled>Willow</button>
+      <button id="stats" class="willow-button" disabled>Stats</button>
     </div>
   </main>
   <main id="player-view" class="player-view" hidden>
@@ -40,6 +41,10 @@
       <button id="pause" class="nav-button" aria-label="Pause slideshow"><span id="pause-label">Pause</span></button>
       <button id="next" class="nav-button">Next</button>
     </nav>
+  </main>
+  <main id="stats-view" class="stats-view" hidden>
+    <h2>Stats</h2>
+    <dl id="stats-list" class="stats-list"></dl>
   </main>
   <div id="notice" class="notice" role="status" hidden></div>
   <noscript>Enable JavaScript to view the slideshow.</noscript>

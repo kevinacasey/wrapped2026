@@ -88,4 +88,32 @@ class GalleryTests(unittest.TestCase):
         self.csv('filename,caption\njan1,One\njan1.jpg,Two\n')
         with self.assertRaisesRegex(ValueError, 'multiple rows match'): gallery.build(self.root)
 
+    def test_monthly_song_export_and_cleanup_preserve_original(self):
+        source = self.folder/'jan_song.mp3'; source.write_bytes(b'test soundtrack')
+        data, _ = gallery.build(self.root)
+        target = self.root/data['music']['january']
+        self.assertEqual(target.read_bytes(), source.read_bytes())
+        self.assertTrue(data['music']['january'].startswith('assets/audio/january/'))
+        self.assertIsNone(data['music']['february'])
+        source.unlink(); newer, _ = gallery.build(self.root)
+        self.assertIsNone(newer['music']['january'])
+        self.assertFalse(target.exists())
+
+    def test_stats_csv_preserves_values_and_unset_fields(self):
+        (self.root/'stats.csv').write_text('stat,value\nstates_traveled,"MA, ME, NY"\nlongest_bike_ride,48 miles\n', encoding='utf-8-sig')
+        data, _ = gallery.build(self.root)
+        self.assertEqual([stat['value'] for stat in data['stats']], ['MA, ME, NY', '48 miles', '', ''])
+        self.assertEqual(data['stats'][3]['label'], 'Furthest destination')
+
+    def test_conflicting_songs_or_invalid_stats_preserve_gallery(self):
+        gallery.build(self.root); before = (self.root/'assets/gallery.json').read_bytes()
+        (self.folder/'jan_song.mp3').write_bytes(b'first')
+        (self.folder/'january_song.m4a').write_bytes(b'second')
+        with self.assertRaisesRegex(ValueError, 'one monthly soundtrack'): gallery.build(self.root)
+        self.assertEqual((self.root/'assets/gallery.json').read_bytes(), before)
+        (self.folder/'january_song.m4a').unlink()
+        (self.root/'stats.csv').write_text('stat,value\nunknown,10\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'invalid or duplicate stat'): gallery.build(self.root)
+        self.assertEqual((self.root/'assets/gallery.json').read_bytes(), before)
+
 if __name__ == '__main__': unittest.main()

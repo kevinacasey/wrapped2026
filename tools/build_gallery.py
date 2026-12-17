@@ -5,12 +5,39 @@ import hashlib
 import io
 import json
 import re
+import shutil
 from pathlib import Path
 from PIL import Image, ImageOps, ImageCms
 
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'willow')
 EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif'}
+AUDIO_EXTENSIONS = {'.mp3', '.m4a', '.aac', '.wav', '.ogg', '.opus', '.flac'}
+SONG_NAMES = dict(zip(CATEGORIES, ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec', 'willow')))
+STAT_LABELS = {'states_traveled': 'States traveled to', 'longest_bike_ride': 'Longest bike ride', 'longest_walk': 'Longest walk', 'furthest_destination': 'Furthest destination'}
+
+def read_stats(path):
+    values = {key: '' for key in STAT_LABELS}
+    if path.exists():
+        with path.open(encoding='utf-8-sig', newline='') as source:
+            reader = csv.DictReader(source, strict=True)
+            if not {'stat', 'value'}.issubset(reader.fieldnames or []): raise ValueError(f'{path}: include stat and value columns.')
+            seen = set()
+            for row in reader:
+                if not any(str(value or '').strip() for value in row.values()): continue
+                key = (row.get('stat') or '').strip()
+                if None in row or key not in values or key in seen: raise ValueError(f'{path}: invalid or duplicate stat on line {reader.line_num}.')
+                values[key] = (row.get('value') or '').strip(); seen.add(key)
+    return [{'id': key, 'label': label, 'value': values[key]} for key, label in STAT_LABELS.items()]
+
+def find_songs(root):
+    songs = {}
+    for category in CATEGORIES:
+        stems = {f'{SONG_NAMES[category]}_song', f'{category}_song'}
+        matches = [p for p in (root/'photos'/category).glob('*') if p.is_file() and p.stem.casefold() in stems and p.suffix.lower() in AUDIO_EXTENSIONS]
+        if len(matches) > 1: raise ValueError(f'{category}: keep one monthly soundtrack file, such as {SONG_NAMES[category]}_song.mp3.')
+        songs[category] = matches[0] if matches else None
+    return songs
 
 def read_captions(path):
     captions = {}
@@ -51,9 +78,10 @@ def prepare_photo(source, target):
 
 def build(root=ROOT):
     root = Path(root).resolve()
-    gallery = {'version': 2, 'albums': {}}
-    warnings, outputs = [], []
+    gallery = {'version': 3, 'albums': {}, 'music': {}, 'stats': read_stats(root/'stats.csv')}
+    warnings, outputs, audio_outputs = [], [], []
     captions = read_captions(root/'captions.csv')
+    songs = find_songs(root)
     photo_lists, lookup, matched = {}, {}, {}
     for category in CATEGORIES:
         photos = sorted((p for p in (root/'photos'/category).glob('*') if p.is_file() and p.suffix.lower() in EXTENSIONS), key=natural_key)
@@ -81,6 +109,20 @@ def build(root=ROOT):
         folder.mkdir(parents=True, exist_ok=True)
         output = root/'assets/photos'/category
         output.mkdir(parents=True, exist_ok=True)
+        song = songs[category]
+        audio_output = root/'assets/audio'/category
+        if song:
+            song_data = song.read_bytes()
+            if len(song_data) > 90 * 1024 * 1024: raise ValueError(f'{song.name}: use a compressed soundtrack smaller than 90 MB.')
+            digest = hashlib.sha256(song_data).hexdigest()[:20]
+            audio_output.mkdir(parents=True, exist_ok=True)
+            audio_target = audio_output/(digest+song.suffix.lower())
+            if not audio_target.exists(): shutil.copyfile(song, audio_target)
+            gallery['music'][category] = audio_target.relative_to(root).as_posix()
+            audio_outputs.append((audio_output, {audio_target.name}))
+        else:
+            gallery['music'][category] = None
+            audio_outputs.append((audio_output, set()))
         items = []
         for photo in photo_lists[category]:
             digest = hashlib.sha256(b'wrapped-web-v1\0' + photo.read_bytes()).hexdigest()[:20]
@@ -104,6 +146,12 @@ def build(root=ROOT):
             if re.fullmatch(r'[0-9a-f]{20}\.webp', old.name) and old.name not in keep:
                 resolved = old.resolve()
                 if resolved.parent != output.resolve(): raise RuntimeError('Unexpected generated photo path')
+                resolved.unlink()
+    for output, keep in audio_outputs:
+        for old in output.glob('*'):
+            if old.is_file() and old.suffix in AUDIO_EXTENSIONS and re.fullmatch(r'[0-9a-f]{20}', old.stem) and old.name not in keep:
+                resolved = old.resolve()
+                if resolved.parent != output.resolve(): raise RuntimeError('Unexpected generated soundtrack path')
                 resolved.unlink()
     return gallery, warnings
 

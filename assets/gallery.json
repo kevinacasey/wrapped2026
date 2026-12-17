@@ -1,18 +1,957 @@
 {
-  "version": 2,
+  "version": 3,
   "albums": {
-    "january": [],
-    "february": [],
-    "march": [],
-    "april": [],
-    "may": [],
-    "june": [],
-    "july": [],
-    "august": [],
-    "september": [],
-    "october": [],
-    "november": [],
-    "december": [],
-    "willow": []
-  }
+    "january": [
+      {
+        "src": "assets/photos/january/1c5d3828f95fdcf72542.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/january/6b1353c37512515b43b8.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/january/124dbac3777450e64864.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/january/e896c49ec06325b397c9.webp",
+        "title": "",
+        "location": "",
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/january/3e0c6681a4c8aa784cdf.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/january/3c381d1270748e379cd6.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 958
+      },
+      {
+        "src": "assets/photos/january/957cd8cddc7392a274c5.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 958
+      }
+    ],
+    "february": [
+      {
+        "src": "assets/photos/february/e1600b792f932f8c1d79.webp",
+        "title": "",
+        "location": "",
+        "width": 1355,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/february/b1f5d3b4915acd168b44.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/february/b0eb12a0b21d622c9f18.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/february/75f58230160c9833609a.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/february/d6100b15e1555479b9ff.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/february/8793f544d46181b44ab8.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/february/f2bf164b61aea156ec63.webp",
+        "title": "",
+        "location": "",
+        "width": 1355,
+        "height": 1800
+      }
+    ],
+    "march": [
+      {
+        "src": "assets/photos/march/9e46ea61822abc295142.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      }
+    ],
+    "april": [
+      {
+        "src": "assets/photos/april/efc9d74399ac71192af9.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/bbe5e370d736af823e2a.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/ae8cc4e9ca239cb4b0cf.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/8fc9ebdb3194e3623f9d.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/af055f546c09a3cb2b1c.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/365d2df0fd5ea6878f4f.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/65c254cf773eb16ab2f6.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/6460c97ddcdccae1d564.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/april/75d4a270ca6f973d618d.webp",
+        "title": "",
+        "location": "",
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/april/88b8c32e09d5d02d4f04.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/april/5a427def3029e4427353.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1013
+      }
+    ],
+    "may": [
+      {
+        "src": "assets/photos/may/b8e5f1f47c19158f3f42.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1684
+      },
+      {
+        "src": "assets/photos/may/2fe2f03b2e9ba94f1700.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1692
+      },
+      {
+        "src": "assets/photos/may/91dd04a8edace5df67dc.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/may/eec41eadd06b9d3fd85f.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/may/c2a7191ff1a02c4e3e12.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/may/3e09010a622e83051289.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1694
+      },
+      {
+        "src": "assets/photos/may/823c6f9b9bd2289032cc.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1696
+      },
+      {
+        "src": "assets/photos/may/951a5517eb6d05d0c050.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/may/c07e6f493af66ae3110a.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1694
+      }
+    ],
+    "june": [
+      {
+        "src": "assets/photos/june/b9e87d88897b54333b25.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/0b0f367a1939d677624e.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/eb8f5b804de41cfd1785.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/bcfc1a2af1bae9179a88.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/cc49582f59efc2045463.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/b589906759f8cc33ecd5.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/3ace7cba72576cdf1a9c.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 961
+      },
+      {
+        "src": "assets/photos/june/82d32f866599ef19c4b0.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1689
+      },
+      {
+        "src": "assets/photos/june/026c1bd5ef544bcd748b.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1702
+      },
+      {
+        "src": "assets/photos/june/2ed127d074703b1c2682.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1694
+      },
+      {
+        "src": "assets/photos/june/75f494656fa4e2526c8a.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/june/06dd7d02fd88681be964.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/e659a035438d354f8475.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/b27cde5e612cf0671097.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/6e628e5a205403dd3ff8.webp",
+        "title": "",
+        "location": "",
+        "width": 1013,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/36acdf2b56d56561efa0.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1696
+      },
+      {
+        "src": "assets/photos/june/2a8dc623808429cf9113.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/3f5b8bddb78d6f482709.webp",
+        "title": "",
+        "location": "",
+        "width": 1382,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/june/5665d9c598a3d4e5520b.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1684
+      },
+      {
+        "src": "assets/photos/june/3d1b98f59dd66efebc74.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1689
+      },
+      {
+        "src": "assets/photos/june/d2efda3a37e6ca66dd2a.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1686
+      },
+      {
+        "src": "assets/photos/june/b0c026ff2843ccbe95a8.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1680
+      },
+      {
+        "src": "assets/photos/june/030dccc87c7a27fe0461.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      }
+    ],
+    "july": [
+      {
+        "src": "assets/photos/july/af0abd35ed94dff0820c.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1051
+      },
+      {
+        "src": "assets/photos/july/f7f7763817eb9655249b.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/july/d98195fd6a77c1fd22b4.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1710
+      },
+      {
+        "src": "assets/photos/july/88b995fea7f6e146a8f8.webp",
+        "title": "",
+        "location": "",
+        "width": 1089,
+        "height": 735
+      },
+      {
+        "src": "assets/photos/july/baca4a8e9315d34cdb1e.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      }
+    ],
+    "august": [
+      {
+        "src": "assets/photos/august/3957d88d4327af20a109.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/27a249f728e1d6e5ab4e.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/52676d5afbc39616d206.webp",
+        "title": "",
+        "location": "",
+        "width": 1283,
+        "height": 1699
+      },
+      {
+        "src": "assets/photos/august/759ef6476f74c460dbab.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/df693280387adb9ddd90.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/99fea2389b1acdb9e754.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/b8c8e93b782612f9f289.webp",
+        "title": "",
+        "location": "",
+        "width": 1282,
+        "height": 1692
+      },
+      {
+        "src": "assets/photos/august/695e2a29cac8989450c1.webp",
+        "title": "",
+        "location": "",
+        "width": 1355,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/9e81e5340ea5146cb68c.webp",
+        "title": "",
+        "location": "",
+        "width": 1282,
+        "height": 1692
+      },
+      {
+        "src": "assets/photos/august/c798882e59caf4347042.webp",
+        "title": "",
+        "location": "",
+        "width": 1282,
+        "height": 1678
+      },
+      {
+        "src": "assets/photos/august/c2c40dae66d279a38ddb.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/august/61eb2cdcc8d1fda04b1a.webp",
+        "title": "",
+        "location": "",
+        "width": 1282,
+        "height": 1692
+      },
+      {
+        "src": "assets/photos/august/aec6f2f087690edf50ad.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1693
+      },
+      {
+        "src": "assets/photos/august/96bd0f8da2bdae85b39e.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1684
+      }
+    ],
+    "september": [
+      {
+        "src": "assets/photos/september/efea3249f70d01f5f276.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/september/09401458b0a681df0679.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/september/e3031c00f17054944fe6.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1686
+      },
+      {
+        "src": "assets/photos/september/3ea7ac9afdd0f4b02d2d.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/september/558870cb0021aa864574.webp",
+        "title": "",
+        "location": "",
+        "width": 1284,
+        "height": 1696
+      }
+    ],
+    "october": [
+      {
+        "src": "assets/photos/october/6d826508b13f79a30f1b.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/october/d202af5c732f695698c6.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/october/5a51b881937f47419987.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/october/ac14042cb01e8001f5ec.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/october/05e2df74b057fb7b3a25.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/october/02427da1acc47f982f6e.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/october/c4bb10334c428329c67d.webp",
+        "title": "",
+        "location": "",
+        "width": 1048,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/october/b0647942675d46bc95e1.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/october/e7fb732f049920ef33f0.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/october/40e39c0fc5e9c3acb1d9.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/october/aebe8c86ba6112dcaf52.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1350
+      },
+      {
+        "src": "assets/photos/october/6422adb66cfc30923ef4.webp",
+        "title": "",
+        "location": "",
+        "width": 1282,
+        "height": 961
+      },
+      {
+        "src": "assets/photos/october/440b7ecbd7974843faad.webp",
+        "title": "",
+        "location": "",
+        "width": 362,
+        "height": 476
+      },
+      {
+        "src": "assets/photos/october/a6a78a8a506215091f58.webp",
+        "title": "",
+        "location": "",
+        "width": 362,
+        "height": 476
+      },
+      {
+        "src": "assets/photos/october/f7290eb9b9801b1d91e5.webp",
+        "title": "",
+        "location": "",
+        "width": 354,
+        "height": 488
+      }
+    ],
+    "november": [
+      {
+        "src": "assets/photos/november/2cbc3c4385d69cf30a4b.webp",
+        "title": "",
+        "location": "",
+        "width": 360,
+        "height": 476
+      },
+      {
+        "src": "assets/photos/november/aecc7cc507571d448203.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/november/8450647af2213195f93b.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/november/ecd7745de02b420c4585.webp",
+        "title": "",
+        "location": "",
+        "width": 720,
+        "height": 960
+      }
+    ],
+    "december": [
+      {
+        "src": "assets/photos/december/eaa6e9d532d5da72a3f8.webp",
+        "title": "",
+        "location": "",
+        "width": 1800,
+        "height": 1013
+      },
+      {
+        "src": "assets/photos/december/c2d2fb8418f789912007.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/december/2d96deda3c4995806fa8.webp",
+        "title": "",
+        "location": "",
+        "width": 1153,
+        "height": 790
+      }
+    ],
+    "willow": [
+      {
+        "src": "assets/photos/willow/ac80db77b29f0c39c1af.webp",
+        "title": "",
+        "location": "",
+        "width": 1356,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/d23c40279b9d1d445d52.webp",
+        "title": "",
+        "location": "",
+        "width": 832,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/cd3f8067b13d37e45b43.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/16d9302be375782187ed.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/7a80317449b9b6093cab.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/8c52b084c423a2243a46.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/d2f90b84bcadd610665e.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/b46a2cd0f897ced9237a.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/990df40bbeea68b49a6b.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/ab42a429f98b063486d4.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/7b85ca6139c53d58082c.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/01b56ba25372dd728adc.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/8ccbc1bbdcbad2ad0f53.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/e275ccba9a9b76117a55.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/0875c57359e15620fd87.webp",
+        "title": "",
+        "location": "",
+        "width": 1675,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/6b73a25a6a7440b12da2.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/9e07a4e153f2204abd1c.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/70055b82296f8d88a580.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/f939d49ee9fb68ad4d57.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/ab041d6f400ab700617e.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/d8963d3b6c457187c316.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/892215955dcd53703f9c.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      },
+      {
+        "src": "assets/photos/willow/537586fb47e51ba20990.webp",
+        "title": "",
+        "location": "",
+        "width": 1350,
+        "height": 1800
+      }
+    ]
+  },
+  "music": {
+    "january": null,
+    "february": null,
+    "march": null,
+    "april": null,
+    "may": null,
+    "june": null,
+    "july": null,
+    "august": null,
+    "september": null,
+    "october": null,
+    "november": null,
+    "december": null,
+    "willow": null
+  },
+  "stats": [
+    {
+      "id": "states_traveled",
+      "label": "States traveled to",
+      "value": ""
+    },
+    {
+      "id": "longest_bike_ride",
+      "label": "Longest bike ride",
+      "value": ""
+    },
+    {
+      "id": "longest_walk",
+      "label": "Longest walk",
+      "value": ""
+    },
+    {
+      "id": "furthest_destination",
+      "label": "Furthest destination",
+      "value": ""
+    }
+  ]
 }

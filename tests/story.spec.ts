@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 const picture = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#b8d8e8"/><circle cx="300" cy="380" r="160" fill="#fff4dc"/></svg>')
 const photo = (title: string, location = 'Boston, Massachusetts') => ({ src: picture, title, location })
-const fixture = { version: 2, albums: { january: [photo('January first'), photo('January second', 'Portland, Maine')], february: [photo('February first')], december: [photo('December last')], willow: [photo('Willow at home', 'Home')] } }
+const fixture = { version: 3, albums: { january: [photo('January first'), photo('January second', 'Portland, Maine')], february: [photo('February first')], december: [photo('December last')], willow: [photo('Willow at home', 'Home')] }, stats: [{ id: 'states_traveled', value: 'MA, NY, ME' }, { id: 'longest_bike_ride', value: '50 miles' }, { id: 'longest_walk', value: '12 miles' }, { id: 'furthest_destination', value: 'Test destination' }] }
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/assets/gallery.json', route => route.fulfill({ json: fixture }))
@@ -88,18 +88,33 @@ test('photos fade out gradually before the next photo appears', async ({ page })
   await expect(page.locator('#photo-title')).not.toHaveText(previousTitle as string)
 })
 
-test('December and the separate Willow album end cleanly', async ({ page }) => {
+test('December ends at Stats and the separate Willow album returns Home', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Start from December' }).click()
   await expect(page.locator('.slide-image')).toBeVisible()
   await page.locator('#next').click()
-  await expect(page.getByRole('heading', { name: '2026 Wrapped!!!', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Stats', exact: true })).toBeVisible()
+  await expect(page.locator('#stats-list')).toContainText('50 miles')
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
   await page.getByRole('button', { name: 'Willow', exact: true }).click()
   await expect(page.locator('#month-name')).toHaveText('Willow')
   await expect(page.locator('.location-tag')).toHaveText('Home')
   await expect(page.locator('#prev')).toBeDisabled()
   await page.locator('#next').click()
   await expect(page.getByRole('heading', { name: '2026 Wrapped!!!', exact: true })).toBeVisible()
+})
+
+test('Stats opens from Home and appears automatically after the final December photo', async ({ page }) => {
+  await page.clock.install(); await page.goto('/')
+  await page.getByRole('button', { name: 'Stats', exact: true }).click()
+  await expect(page.locator('#stats-list dd')).toHaveText(['MA, NY, ME', '50 miles', '12 miles', 'Test destination'])
+  await page.getByRole('button', { name: 'Home', exact: true }).click()
+  await page.getByRole('button', { name: 'Start from December' }).click()
+  await expect(page.locator('.slide-image')).toBeVisible()
+  await page.clock.runFor(3000)
+  await expect(page.getByRole('heading', { name: 'Stats', exact: true })).toBeVisible()
+  await page.clock.runFor(15000)
+  await expect(page.getByRole('heading', { name: 'Stats', exact: true })).toBeVisible()
 })
 
 test('music starts on a gesture, continues across photos, and can be muted', async ({ page }) => {

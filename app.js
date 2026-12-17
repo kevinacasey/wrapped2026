@@ -4,12 +4,24 @@
   const $ = id => document.getElementById(id)
   const music = new window.WrappedMusic(config.music)
   const duration = Math.max(2000, config.slideDuration || 2600), fade = 300
-  const views = { calendar: $('calendar-view'), player: $('player-view') }
-  let gallery = {}, demo = false, view = 'calendar', albumIndex = 0, photoIndex = 0
+  const views = { calendar: $('calendar-view'), player: $('player-view'), stats: $('stats-view') }
+  let gallery = {}, soundtracks = {}, stats = [], demo = false, view = 'calendar', albumIndex = 0, photoIndex = 0
   let playing = true, desiredSound = false, soundOperation = 0, requestId = 0, transitionId = 0
   let timer = null, deadline = 0, remaining = duration, transitioning = false, ready = false, touch = null, started = false
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node }
   const items = index => gallery[albums[index].id] || []
+  music.onTrackError = () => notify('This soundtrack could not play. Using the instrumental.')
+  function selectMusic(index) {
+    if (music.setSource(soundtracks[albums[index].id] || config.music.source || null) && desiredSound) setSound(true)
+  }
+  function showStats() {
+    const defaults = [['states_traveled', 'States traveled to'], ['longest_bike_ride', 'Longest bike ride'], ['longest_walk', 'Longest walk'], ['furthest_destination', 'Furthest destination']]
+    const entries = defaults.map(([id, label]) => ({ label, value: stats.find(stat => stat.id === id)?.value || '' }))
+    $('stats-list').replaceChildren(...entries.map(stat => {
+      const row = el('div', 'stat-row'); row.append(el('dt', '', stat.label), el('dd', '', stat.value || 'Not entered')); return row
+    }))
+    setView('stats')
+  }
   function theme(node, album) {
     node.style.setProperty('--month-color', album.color)
   }
@@ -58,7 +70,7 @@
     if (view !== 'player') return
     const next = target(delta)
     if (next === false) return
-    if (next === null) { setView('calendar'); return }
+    if (next === null) { if (albumIndex === config.months.length - 1) showStats(); else setView('calendar'); return }
     showPhoto(...next)
   }
   function schedule() {
@@ -106,6 +118,7 @@
     cancelTiming(); ready = false; remaining = duration
     const operation = ++requestId
     albumIndex = nextAlbum; photoIndex = nextPhoto
+    selectMusic(albumIndex)
     const album = albums[albumIndex], photos = items(albumIndex), photo = photos[photoIndex]
     theme(views.player, album); document.documentElement.style.setProperty('--accent', album.color)
     $('month-name').textContent = album.label
@@ -138,6 +151,7 @@
   }
   function openAlbum(index) {
     if (!albums[index]) return
+    selectMusic(index)
     // Music starts synchronously from this click, before any image download.
     if (!started) { setSound(true); started = true }
     playing = true; setView('player'); showPhoto(index, 0)
@@ -148,7 +162,7 @@
       const name = el('span', 'month-label'); name.append(el('span', 'full-label', month.label), el('span', 'short-label', month.short))
       button.append(name); button.addEventListener('click', () => openAlbum(index)); return button
     }))
-    $('start').disabled = false; $('willow').disabled = false
+    $('start').disabled = false; $('willow').disabled = false; $('stats').disabled = false
   }
   function demoGallery() {
     const seasons = ['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter']
@@ -162,6 +176,7 @@
   }
   $('start').addEventListener('click', () => openAlbum(0))
   $('willow').addEventListener('click', () => openAlbum(config.months.length))
+  $('stats').addEventListener('click', showStats)
   $('home').addEventListener('click', () => setView('calendar'))
   $('prev').addEventListener('click', () => navigate(-1)); $('next').addEventListener('click', () => navigate(1))
   $('pause').addEventListener('click', togglePlayback)
@@ -186,7 +201,7 @@
   })
   new ResizeObserver(fitPhoto).observe($('photo-stage'))
   fetch('./assets/gallery.json', { cache: 'no-cache' }).then(response => { if (!response.ok) throw new Error('Gallery unavailable'); return response.json() })
-    .then(data => { gallery = data.albums || {}; demo = !albums.some(album => gallery[album.id]?.length); if (demo) gallery = demoGallery() })
+    .then(data => { gallery = data.albums || {}; soundtracks = data.music || {}; stats = data.stats || []; demo = !albums.some(album => gallery[album.id]?.length); if (demo) gallery = demoGallery() })
     .catch(() => { demo = true; gallery = demoGallery(); notify('The photo list could not load. Showing test images for now.') })
     .finally(renderCalendar)
 })()

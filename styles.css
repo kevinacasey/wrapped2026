@@ -43,6 +43,7 @@ body[data-view=player] .site-header{flex:none}
 .nav-button{border:1px solid #999;background:#fff;min-width:94px;padding:12px 20px;min-height:46px;font-size:16px}
 #prev{justify-self:start}#pause{justify-self:center}#next{justify-self:end}
 .notice{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:min(calc(100% - 40px),420px);border:1px solid #999;background:#fff;padding:14px 18px;font-size:14px;z-index:10}
+.stats-view{width:min(calc(100% - 32px),700px);margin:20px auto 40px}.stats-view h2{text-align:center;font-size:28px;margin:0 0 28px}.stats-list{margin:0}.stat-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid #ccc;font-size:17px;line-height:1.5}.stat-row dt{font-weight:bold}.stat-row dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 @keyframes photo-in{from{opacity:0}to{opacity:1}}
 @keyframes photo-out{from{opacity:1}to{opacity:0}}
 @keyframes location-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
