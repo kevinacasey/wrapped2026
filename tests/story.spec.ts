@@ -93,7 +93,7 @@ test('December ends at Stats and the separate Willow album returns Home', async 
   await page.getByRole('button', { name: 'Start from December' }).click()
   await expect(page.locator('.slide-image')).toBeVisible()
   await page.locator('#next').click()
-  await expect(page.getByRole('heading', { name: 'Stats', exact: true })).toBeVisible()
+  await expect(page.getByRole('main', { name: 'Stats', exact: true })).toBeVisible()
   await expect(page.locator('#stats-list')).toContainText('50 miles')
   await page.getByRole('button', { name: 'Home', exact: true }).click()
   await page.getByRole('button', { name: 'Willow', exact: true }).click()
@@ -112,9 +112,9 @@ test('Stats opens from Home and appears automatically after the final December p
   await page.getByRole('button', { name: 'Start from December' }).click()
   await expect(page.locator('.slide-image')).toBeVisible()
   await page.clock.runFor(3000)
-  await expect(page.getByRole('heading', { name: 'Stats', exact: true })).toBeVisible()
+  await expect(page.getByRole('main', { name: 'Stats', exact: true })).toBeVisible()
   await page.clock.runFor(15000)
-  await expect(page.getByRole('heading', { name: 'Stats', exact: true })).toBeVisible()
+  await expect(page.getByRole('main', { name: 'Stats', exact: true })).toBeVisible()
 })
 
 test('music starts on a gesture, continues across photos, and can be muted', async ({ page }) => {
