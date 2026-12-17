@@ -14,7 +14,16 @@ CATEGORIES = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'a
 EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif'}
 AUDIO_EXTENSIONS = {'.mp3', '.m4a', '.aac', '.wav', '.ogg', '.opus', '.flac'}
 SONG_NAMES = dict(zip(CATEGORIES, ('jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec', 'willow')))
-STAT_LABELS = {'states_traveled': 'States traveled to', 'longest_bike_ride': 'Longest bike ride', 'longest_walk': 'Longest walk', 'furthest_destination': 'Furthest destination'}
+STAT_LABELS = {
+    'states_traveled': 'States traveled to',
+    'longest_bike_ride': 'Longest bike ride',
+    'longest_walk': 'Longest walk',
+    'furthest_destination': 'Furthest destination',
+    'total_miles_biked': 'Total miles biked',
+    'new_cities_visited': 'New cities visited',
+    'trips_taken': 'Trips taken',
+    'concerts_attended': 'Concerts attended',
+}
 
 def read_stats(path):
     values = {key: '' for key in STAT_LABELS}

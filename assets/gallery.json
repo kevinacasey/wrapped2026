@@ -952,6 +952,26 @@
       "id": "furthest_destination",
       "label": "Furthest destination",
       "value": ""
+    },
+    {
+      "id": "total_miles_biked",
+      "label": "Total miles biked",
+      "value": ""
+    },
+    {
+      "id": "new_cities_visited",
+      "label": "New cities visited",
+      "value": ""
+    },
+    {
+      "id": "trips_taken",
+      "label": "Trips taken",
+      "value": ""
+    },
+    {
+      "id": "concerts_attended",
+      "label": "Concerts attended",
+      "value": ""
     }
   ]
 }

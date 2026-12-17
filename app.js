@@ -15,7 +15,16 @@
     if (music.setSource(soundtracks[albums[index].id] || config.music.source || null) && desiredSound) setSound(true)
   }
   function showStats() {
-    const defaults = [['states_traveled', 'States traveled to'], ['longest_bike_ride', 'Longest bike ride'], ['longest_walk', 'Longest walk'], ['furthest_destination', 'Furthest destination']]
+    const defaults = [
+      ['states_traveled', 'States traveled to'],
+      ['longest_bike_ride', 'Longest bike ride'],
+      ['longest_walk', 'Longest walk'],
+      ['furthest_destination', 'Furthest destination'],
+      ['total_miles_biked', 'Total miles biked'],
+      ['new_cities_visited', 'New cities visited'],
+      ['trips_taken', 'Trips taken'],
+      ['concerts_attended', 'Concerts attended'],
+    ]
     const entries = defaults.map(([id, label]) => ({ label, value: stats.find(stat => stat.id === id)?.value || '' }))
     $('stats-list').replaceChildren(...entries.map(stat => {
       const row = el('div', 'stat-row'); row.append(el('dt', '', stat.label), el('dd', '', stat.value || 'Not entered')); return row

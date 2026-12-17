@@ -107,7 +107,7 @@ test('December ends at Stats and the separate Willow album returns Home', async 
 test('Stats opens from Home and appears automatically after the final December photo', async ({ page }) => {
   await page.clock.install(); await page.goto('/')
   await page.getByRole('button', { name: 'Stats', exact: true }).click()
-  await expect(page.locator('#stats-list dd')).toHaveText(['MA, NY, ME', '50 miles', '12 miles', 'Test destination'])
+  await expect(page.locator('#stats-list dd')).toHaveText(['MA, NY, ME', '50 miles', '12 miles', 'Test destination', 'Not entered', 'Not entered', 'Not entered', 'Not entered'])
   await page.getByRole('button', { name: 'Home', exact: true }).click()
   await page.getByRole('button', { name: 'Start from December' }).click()
   await expect(page.locator('.slide-image')).toBeVisible()

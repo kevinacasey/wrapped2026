@@ -102,7 +102,7 @@ class GalleryTests(unittest.TestCase):
     def test_stats_csv_preserves_values_and_unset_fields(self):
         (self.root/'stats.csv').write_text('stat,value\nstates_traveled,"MA, ME, NY"\nlongest_bike_ride,48 miles\n', encoding='utf-8-sig')
         data, _ = gallery.build(self.root)
-        self.assertEqual([stat['value'] for stat in data['stats']], ['MA, ME, NY', '48 miles', '', ''])
+        self.assertEqual([stat['value'] for stat in data['stats']], ['MA, ME, NY', '48 miles', '', '', '', '', '', ''])
         self.assertEqual(data['stats'][3]['label'], 'Furthest destination')
 
     def test_conflicting_songs_or_invalid_stats_preserve_gallery(self):

@@ -61,6 +61,10 @@ states_traveled,"MA, NY, ME"
 longest_bike_ride,48 miles
 longest_walk,12 miles
 furthest_destination,Your destination
+total_miles_biked,
+new_cities_visited,
+trips_taken,
+concerts_attended,
 ```
 
 These are examples; the actual file starts blank. Stats appears after December and has its own button on Home. Unfilled values show "Not entered". Run the gallery builder after editing either CSV or adding soundtracks.
